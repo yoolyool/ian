@@ -1,15 +1,7 @@
 {
   "name": "ian-study-report",
   "compatibility_date": "2026-12-24",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "assets": { "directory": "./public" }
-
-
-"d1_databases": [
-  {
-    "binding": "GRADES_DB",
-    "database_name": "ian-study-report-test",
-    "database_id": "c3905a75-1af0-40ea-b494-f3d221ae2c91"
-  }
-]
+}
