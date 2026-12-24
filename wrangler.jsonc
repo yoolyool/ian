@@ -5,10 +5,11 @@
   "preview_urls": false,
   "assets": { "directory": "./public" }
 }
+{
 "d1_databases": [
   {
     "binding": "GRADES_DB",
     "database_name": "ian-study-report-test",
-    "database_id": "테스트 DB의 전체 ID"
+    "database_id": "c3905a75-1af0-40ea-b494-f3d221ae2c91"
   }
 ]
