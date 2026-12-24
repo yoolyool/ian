@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import vm from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+assert.deepEqual(readdirSync(new URL('public/', root)), ['index.html'], '배포 폴더에는 예시 HTML만 두세요.');
+const html = readFileSync(new URL('public/index.html', root), 'utf8');
+const config = JSON.parse(readFileSync(new URL('wrangler.jsonc', root), 'utf8'));
+assert.equal(config.workers_dev, false);
+assert.equal(config.preview_urls, false);
+assert.equal(config.assets.directory, './public');
+assert.ok(!config.routes, '도메인 연결 및 접근 제어는 Cloudflare에서 따로 확인하세요.');
+assert.doesNotMatch(html, /docs\.google\.com\/spreadsheets|BEGIN PRIVATE KEY/);
+assert.match(html, /예시 데이터 · CSV는 서버에 전송하지 않아요/);
+const js = html.match(/<script>([\s\S]+)<\/script>/)[1];
+new vm.Script(js);
+const seed = js.match(/const baseline=([\s\S]*?);\nconst material=\[\];/)[1];
+const rows = vm.runInNewContext(seed);
+assert.ok(rows.length > 0 && rows.every(row => /^예시 \d+회차$/.test(row.label) && row.areas.every(a => a.miss.length === 0)));
+console.log('배포 폴더, 예시 데이터, 공개 미리보기 설정, 자바스크립트 문법 검사 통과');
