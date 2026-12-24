@@ -7,7 +7,7 @@
 }
 "d1_databases": [
   {
-    "binding": "ian-study-report-test",
+    "binding": "GRADES_DB",
     "database_name": "ian-study-report-test",
     "database_id": "테스트 DB의 전체 ID"
   }
